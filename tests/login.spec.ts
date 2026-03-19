@@ -28,7 +28,8 @@ test.describe('Login', () => {
     const result = await loginPage.getLoginResult();
 
     expect(result.success).toBe(false);
-    expect((result as { errorMessage: string }).errorMessage).toContain('locked out');  });
+    expect(result.errorMessage).toContain('locked out');
+  });
 
   test('wrong password shows an error', async ({ loginPage }) => {
     await loginPage.login({ ...users[UserType.STANDARD], password: 'wrong' });

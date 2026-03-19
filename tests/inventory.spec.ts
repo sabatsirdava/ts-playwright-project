@@ -28,7 +28,7 @@ test.describe('Inventory', () => {
     await inventoryPage.selectSortingOption(SortOption.NAME_DESC);
 
     const names = await inventoryPage.getProductNames();
-    const sortedDesc = [...names].sort().reverse();
+    const sortedDesc = names.sort().reverse();
 
     expect(names).toEqual(sortedDesc);
   });

@@ -11,7 +11,7 @@ test.describe('API — Users (reqres.in)', () => {
 
     expect(response.status).toBe(200);
 
-    const { data: userData } = response.data;
+    const userData = response.data.data;
 
     expect(userData.id).toBe(2);
     expect(userData.email).toContain('@');

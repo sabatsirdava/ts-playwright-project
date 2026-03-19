@@ -30,6 +30,7 @@ export interface ReqresUserPayload {
   job: string;
 }
 
-export type LoginResult =
-  | { success: true }
-  | { success: false; errorMessage: string };
+export type LoginResult = {
+  success: boolean;
+  errorMessage?: string;
+};
