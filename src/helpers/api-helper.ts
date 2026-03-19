@@ -2,9 +2,7 @@ import { APIRequestContext, APIResponse } from '@playwright/test';
 import { ApiResponse } from '../types';
 
 export class ApiHelper<T> {
-  private readonly request: APIRequestContext;
-
-  constructor(request: APIRequestContext) {
+  constructor(private readonly request: APIRequestContext) {
     this.request = request;
   }
 

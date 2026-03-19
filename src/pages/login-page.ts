@@ -1,14 +1,14 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { Routes } from '../enums/Routes';
+import { BasePage } from './base-page';
+import { Routes } from '../enums/routes';
 import { LoginResult, User } from '../types';
 
 export class LoginPage extends BasePage {
-  private readonly usernameInput = this.locator('#user-name');
-  private readonly passwordInput = this.locator('#password');
-  private readonly loginButton = this.locator('#login-button');
-  private readonly errorMessage = this.locator('[data-test="error"]');
-
+  private readonly usernameInput = this.page.getByPlaceholder('Username');
+  private readonly passwordInput = this.page.getByPlaceholder('Password');
+  private readonly loginButton = this.page.getByRole('button', { name: 'Login' });
+  private readonly errorMessage = this.page.getByTestId('error');
+  
   constructor(page: Page) {
     super(page);
   }
@@ -18,9 +18,8 @@ export class LoginPage extends BasePage {
   }
 
   async login(user: User): Promise<void> {
-    const { username, password } = user;
-    await this.usernameInput.fill(username);
-    await this.passwordInput.fill(password);
+    await this.usernameInput.fill(user.username);
+    await this.passwordInput.fill(user.password);
     await this.loginButton.click();
   }
 

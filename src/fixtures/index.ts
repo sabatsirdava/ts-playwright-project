@@ -1,7 +1,7 @@
 import { test as base, APIRequestContext } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { ApiHelper } from '../helpers/ApiHelper';
+import { LoginPage } from '../pages/login-page';
+import { InventoryPage } from '../pages/inventory-page';
+import { ApiHelper } from '../helpers/api-helper';
 import { ReqresUser, ReqresUserPayload } from '../types';
 
 type ReqresUserResponse = {

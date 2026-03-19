@@ -1,5 +1,5 @@
 import { User } from '../src/types';
-import { UserType } from '../src/enums/UserType';
+import { UserType } from '../src/enums/user-type';
 
 export const users: Record<UserType, User> = {
   [UserType.STANDARD]: {

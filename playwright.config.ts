@@ -16,6 +16,7 @@ export default defineConfig({
     extraHTTPHeaders: {
       'x-api-key': env.reqresApiKey, 
     },
+    testIdAttribute: 'data-test'
   },
 
   projects: [

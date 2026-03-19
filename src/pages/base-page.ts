@@ -24,8 +24,5 @@ export abstract class BasePage {
   async waitForUrl(url: string | RegExp): Promise<void> {
     await this.page.waitForURL(url);
   }
-
-  protected locator(selector: string): Locator {
-    return this.page.locator(selector);
-  }
 }
+  

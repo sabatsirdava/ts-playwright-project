@@ -1,4 +1,4 @@
-export interface EnvConfig {
+interface EnvConfig {
   readonly baseUrl: string;
   readonly apiUrl: string;
   readonly timeout: number;

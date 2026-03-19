@@ -1,7 +1,7 @@
 import { test, expect } from '../src/fixtures';
 import { users } from '../test-data/users';
-import { UserType } from '../src/enums/UserType';
-import { Routes } from '../src/enums/Routes';
+import { UserType } from '../src/enums/user-type';
+import { Routes } from '../src/enums/routes';
 
 test.describe('Login', () => {
   test.beforeEach(async ({ loginPage }) => {
@@ -28,10 +28,7 @@ test.describe('Login', () => {
     const result = await loginPage.getLoginResult();
 
     expect(result.success).toBe(false);
-    if (!result.success) {
-      expect(result.errorMessage).toContain('locked out');
-    }
-  });
+    expect((result as { errorMessage: string }).errorMessage).toContain('locked out');  });
 
   test('wrong password shows an error', async ({ loginPage }) => {
     await loginPage.login({ ...users[UserType.STANDARD], password: 'wrong' });

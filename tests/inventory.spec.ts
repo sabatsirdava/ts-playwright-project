@@ -1,7 +1,7 @@
 import { test, expect } from '../src/fixtures';
 import { users } from '../test-data/users';
-import { UserType } from '../src/enums/UserType';
-import { SortOption } from '../src/enums/SortOption';
+import { UserType } from '../src/enums/user-type';
+import { SortOption } from '../src/enums/sort-option';
 
 test.describe('Inventory', () => {
   test.beforeEach(async ({ loginPage, inventoryPage }) => {
@@ -16,16 +16,16 @@ test.describe('Inventory', () => {
   });
 
   test('products can be sorted by name A→Z', async ({ inventoryPage }) => {
-    await inventoryPage.sortBy(SortOption.NAME_ASC);
+    await inventoryPage.selectSortingOption(SortOption.NAME_ASC);
 
     const names = await inventoryPage.getProductNames();
-    const sorted = [...names].sort();
+    const sorted = names.sort();
 
     expect(names).toEqual(sorted);
   });
 
   test('products can be sorted by name Z→A', async ({ inventoryPage }) => {
-    await inventoryPage.sortBy(SortOption.NAME_DESC);
+    await inventoryPage.selectSortingOption(SortOption.NAME_DESC);
 
     const names = await inventoryPage.getProductNames();
     const sortedDesc = [...names].sort().reverse();
@@ -34,7 +34,7 @@ test.describe('Inventory', () => {
   });
 
   test('products can be sorted by price low→high', async ({ inventoryPage }) => {
-    await inventoryPage.sortBy(SortOption.PRICE_ASC);
+    await inventoryPage.selectSortingOption(SortOption.PRICE_ASC);
 
     const prices = await inventoryPage.getProductPrices();
 
@@ -44,7 +44,7 @@ test.describe('Inventory', () => {
   });
 
   test('products can be sorted by price high→low', async ({ inventoryPage }) => {
-    await inventoryPage.sortBy(SortOption.PRICE_DESC);
+    await inventoryPage.selectSortingOption(SortOption.PRICE_DESC);
 
     const prices = await inventoryPage.getProductPrices();
 

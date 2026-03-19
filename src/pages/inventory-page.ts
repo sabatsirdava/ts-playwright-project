@@ -1,14 +1,15 @@
 import { Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { Routes } from '../enums/Routes';
-import { SortOption } from '../enums/SortOption';
+import { BasePage } from './base-page';
+import { Routes } from '../enums/routes';
+import { SortOption } from '../enums/sort-option';
 import { Product } from '../types';
 
 export class InventoryPage extends BasePage {
-  private readonly sortDropdown = this.locator('[data-test="product-sort-container"]');
-  private readonly productNames = this.locator('[data-test="inventory-item-name"]');
-  private readonly productPrices = this.locator('[data-test="inventory-item-price"]');
-  private readonly inventoryItems = this.locator('[data-test="inventory-item"]');
+  private readonly sortDropdown = this.page.getByTestId('product-sort-container');
+  private readonly productNames = this.page.getByTestId('inventory-item-name');
+  private readonly productPrices = this.page.getByTestId('inventory-item-price');
+  private readonly inventoryItems = this.page.getByTestId('inventory-item');
+  private readonly badge = this.page.getByTestId('shopping-cart-badge');
 
   constructor(page: Page) {
     super(page);
@@ -18,7 +19,7 @@ export class InventoryPage extends BasePage {
     return Routes.INVENTORY;
   }
 
-  async sortBy(option: SortOption): Promise<void> {
+  async selectSortingOption(option: SortOption): Promise<void> {
     await this.sortDropdown.selectOption(option);
   }
 
@@ -49,11 +50,10 @@ export class InventoryPage extends BasePage {
   }
 
   async getCartItemCount(): Promise<number> {
-    const badge = this.locator('.shopping_cart_badge');
-    if (!(await badge.count())) {
-      return 0;
+    if (await this.badge.isVisible()) {
+      const text = await this.badge.textContent();
+            return Number(text?.trim() ?? 0);
     }
-    const text = await badge.textContent();
-    return Number(text?.trim() ?? 0);
+    return 0;
   }
 }
